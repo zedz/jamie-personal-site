@@ -26,14 +26,10 @@ npm run dev:next
 
 Open `http://localhost:3000`.
 
-## Production builds
+## Production build
 
 ```bash
-# Standard Next.js build used by Vercel
 npm run build:vercel
-
-# Vinext/Cloudflare artifact used by ChatGPT Sites
-npm run build
 ```
 
 ## Credits
