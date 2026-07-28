@@ -12,7 +12,7 @@ export default function SubMemoPage() {
     <main className="submemo-frame-shell">
       <nav className="frame-nav" aria-label="Switch perspective">
         <Link href="/">← TWO LENSES</Link>
-        <span>SUBMEMO · PRODUCT WALKTHROUGH</span>
+        <Link href="/submemo/prototype">OPEN PROTOTYPE ↗</Link>
         <Link href="/jamie">MEET JAMIE ↗</Link>
       </nav>
       <iframe

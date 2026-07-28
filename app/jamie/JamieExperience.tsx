@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useSiteLanguage } from "../useSiteLanguage";
 
-type Language = "zh" | "en";
 type MemoryKey = "thought" | "sound" | "room" | "prototype";
 type SubMemoStage = "capture" | "process" | "reflect";
 type SpaceTopic = "ai" | "english" | "investing" | "life";
@@ -126,7 +126,7 @@ const spaceTopics: Record<SpaceTopic, {
 };
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>("zh");
+  const { language, setLanguage } = useSiteLanguage();
   const [activeMemory, setActiveMemory] = useState<MemoryKey>("thought");
   const [activeStage, setActiveStage] = useState<SubMemoStage>("capture");
   const [activeTopic, setActiveTopic] = useState<SpaceTopic>("ai");

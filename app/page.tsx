@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-
-type Language = "zh" | "en";
+import { useSiteLanguage } from "./useSiteLanguage";
 
 export default function PortalPage() {
-  const [language, setLanguage] = useState<Language>("zh");
+  const { language, setLanguage } = useSiteLanguage();
   const zh = language === "zh";
 
   return (
