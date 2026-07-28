@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>张紫珺 Jamie Zhang — SubMemo</title>
-<meta name="description" content="张紫珺 Jamie Zhang · 长沙 · SubMemo 创造者。我正在用录音、照片与截图验证一套隐私优先的生活处理系统,把日常素材整理成只属于自己的日报。">
-<meta property="og:title" content="张紫珺 Jamie Zhang — 把一天过成一份日报">
-<meta property="og:description" content="SubMemo:隐私优先的软件型生活感知系统。记忆主权属于你。">
+<title>SubMemo — Product Walkthrough</title>
+<meta name="description" content="SubMemo 产品导览:把录音、照片、截图、聊天与笔记整理成带时间戳、可追溯、只写给自己的每日报告。">
+<meta property="og:title" content="SubMemo — 把一天的碎片,变成可以重新理解的生活">
+<meta property="og:description" content="本地优先 · 隐私第一 · 每条洞察可追溯 · 记忆主权属于你。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23B3402A'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23F3EFE4' font-family='serif'%3E珺%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.1.0/index.css">
@@ -77,6 +77,13 @@ html[data-lang="en"] .zh{display:none}
 html[data-lang="en"] body{line-height:1.75}
 
 .wrap{max-width:820px;margin:0 auto;padding:0 28px}
+main{display:flex;flex-direction:column}
+#submemo{order:1}
+#about{order:2}
+#beliefs{order:3}
+#now{order:4}
+#submemo .wrap{max-width:1040px}
+#submemo,#privacy,#composer,#about{scroll-margin-top:78px}
 
 /* ============ nav ============ */
 nav{
@@ -141,6 +148,12 @@ h1{
   font-size:clamp(46px,8vw,76px);font-weight:700;letter-spacing:.1em;
   line-height:1.15;color:var(--ink);text-wrap:balance;
 }
+.hero-name h1{letter-spacing:-.045em;font-size:clamp(58px,10vw,96px)}
+.hero-product-mark{
+  display:inline-flex;align-items:center;gap:9px;margin-top:18px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink-soft)
+}
+.hero-product-mark i{width:7px;height:7px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 5px color-mix(in srgb,var(--seal) 13%,transparent)}
 .hero-en-name{
   font-size:clamp(17px,2.4vw,21px);font-style:italic;color:var(--ink-soft);
   letter-spacing:.12em;margin-top:10px;
@@ -178,6 +191,13 @@ h1{
 .btn-solid{background:var(--pine);color:var(--paper)}
 .btn-solid:hover{background:var(--pine-deep);border-color:var(--pine-deep);color:var(--paper);transform:translateY(-2px)}
 .btn-ghost{color:var(--pine);background:transparent}
+.walkthrough-note{
+  display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:start;
+  margin:34px 0 0;padding:16px 18px;border-left:2px solid var(--gold);
+  background:color-mix(in srgb,var(--paper-raise) 72%,transparent)
+}
+.walkthrough-note b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--seal)}
+.walkthrough-note p{font-size:14px;line-height:1.7;color:var(--ink-soft)}
 .btn-ghost:hover{border-color:var(--seal);color:var(--seal);transform:translateY(-2px)}
 
 /* day waveform */
@@ -228,6 +248,11 @@ h1{
   flex:1;min-width:150px;padding:18px 18px 16px;position:relative;
   border:1px solid var(--hairline);border-right:none;background:var(--paper-raise);
   transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+#submemo .pipeline{position:relative;margin-top:48px}
+#submemo .pipeline::before{
+  content:"3 MIN WALKTHROUGH";position:absolute;right:0;top:-34px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold)
 }
 .pipe-step:last-child{border-right:1px solid var(--hairline)}
 .pipe-step:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold);z-index:2}
@@ -363,6 +388,8 @@ footer a:hover{color:var(--seal)}
 @media (max-width:600px){
   section{padding:80px 0 20px}
   .sec-title{font-size:24px}
+  .pipe-step{flex:0 0 100%;border-right:1px solid var(--hairline);border-bottom:none;padding:20px}
+  .pipe-step:last-child{border-bottom:1px solid var(--hairline)}
   .contact{padding:40px 26px}
   .composer{padding:22px 18px}
   .report{padding:20px 18px}
@@ -374,14 +401,14 @@ footer a:hover{color:var(--seal)}
 <nav id="nav">
   <div class="nav-inner">
     <a class="nav-name" href="#top" aria-label="回到顶部">
-      <span class="nav-seal" aria-hidden="true">珺</span>
-      <span class="zh">张紫珺</span><span class="en">Jamie Zhang</span>
+      <span class="nav-seal" aria-hidden="true">记</span>
+      <span>SubMemo</span>
     </a>
     <div class="nav-links">
-      <a href="#about"><span class="zh">关于我</span><span class="en">About</span></a>
-      <a href="#submemo">SubMemo</a>
-      <a href="#beliefs"><span class="zh">我相信</span><span class="en">Beliefs</span></a>
-      <a href="#now"><span class="zh">此刻</span><span class="en">Now</span></a>
+      <a href="#submemo"><span class="zh">产品导览</span><span class="en">Walkthrough</span></a>
+      <a href="#privacy"><span class="zh">隐私边界</span><span class="en">Privacy</span></a>
+      <a href="#composer"><span class="zh">日报体验</span><span class="en">Live report</span></a>
+      <a href="#about"><span class="zh">创造者</span><span class="en">Builder</span></a>
     </div>
     <div class="nav-ctrl">
       <button class="pill" id="langBtn" aria-label="Switch language">EN</button>
@@ -390,37 +417,42 @@ footer a:hover{color:var(--seal)}
   </div>
 </nav>
 
-<!-- ================= 05:30 HERO ================= -->
+<!-- ================= PRODUCT HERO ================= -->
 <header id="top">
   <div class="wrap hero">
     <p class="hero-eyebrow">
-      <b>05:30</b>&nbsp; ·&nbsp;
-      <span class="zh">长沙 · 记录中</span>
-      <span class="en">CHANGSHA, CHINA · RECORDING</span>
+      <b>PRODUCT WALKTHROUGH</b>&nbsp; ·&nbsp;
+      <span class="zh">约 3 分钟 · 可交互</span>
+      <span class="en">ABOUT 3 MINUTES · INTERACTIVE</span>
     </p>
     <div class="hero-name">
-      <h1><span class="zh">张紫珺</span><span class="en">Jamie Zhang</span></h1>
-      <div class="seal" aria-hidden="true" title="紫珺"><span>紫<br>珺</span></div>
+      <h1>SubMemo</h1>
+      <div class="seal" aria-hidden="true" title="记忆"><span>记<br>忆</span></div>
     </div>
-    <p class="hero-en-name"><span class="zh">Jamie Zhang</span><span class="en">张紫珺 · zhāng zǐjùn</span></p>
+    <p class="hero-en-name"><span class="zh">把生活底稿,整理成可核对的理解。</span><span class="en">Turn the rough draft of life into understanding you can verify.</span></p>
+    <span class="hero-product-mark"><i></i><span class="zh">张紫珺 Jamie Zhang 创造 · 长沙</span><span class="en">BUILT BY JAMIE ZHANG · CHANGSHA</span></span>
 
     <p class="hero-hook">
-      <span class="zh">我正在用录音、照片、截图与部分第一人称素材记录自己的日常。然后我做出了第一版处理系统,让 AI 把这些碎片整理成一份只写给我自己看的日报。它叫 <span class="hl">SubMemo</span>。</span>
-      <span class="en">I’m using audio, photos, screenshots, and selected first-person material to document ordinary days. I built a first processing system that turns those fragments into a daily report for an audience of one: me. It's called <span class="hl">SubMemo</span>.</span>
+      <span class="zh">它不要求你多写一篇日记。只需把已经产生的录音、照片、截图、聊天与笔记交给它,SubMemo 会整理出一份<span class="hl">只写给你、每条都能回到原始时刻</span>的每日报告。</span>
+      <span class="en">It does not ask you to write one more journal entry. Give it the audio, photos, screenshots, chats, and notes your day already produced; SubMemo returns a daily report <span class="hl">written for you, with every insight traceable to its moment.</span></span>
     </p>
     <p class="hero-sub">
-      <span class="zh">软件先行 · 隐私第一 · 记忆主权属于你</span>
-      <span class="en">SOFTWARE-FIRST · PRIVACY-FIRST · YOU OWN YOUR MEMORY</span>
+      <span class="zh">本地优先 · 时间戳可追溯 · 模块化 · 记忆不自动写入</span>
+      <span class="en">LOCAL-FIRST · TRACEABLE · MODULAR · MEMORY IS NEVER AUTO-WRITTEN</span>
     </p>
     <div class="hero-cta">
-      <a class="btn btn-solid" href="#submemo"><span class="zh">看看 SubMemo</span><span class="en">See SubMemo</span></a>
-      <a class="btn btn-ghost" href="#now"><span class="zh">认识一下 →</span><span class="en">Say hello →</span></a>
+      <a class="btn btn-solid" href="#submemo"><span class="zh">开始产品导览 ↓</span><span class="en">Start walkthrough ↓</span></a>
+      <a class="btn btn-ghost" href="#composer"><span class="zh">先看成品日报 →</span><span class="en">See the report first →</span></a>
+    </div>
+    <div class="walkthrough-note">
+      <b>WHY</b>
+      <p><span class="zh">我们记录了越来越多,却很少真正回看。SubMemo 的价值不是“更多数据”,而是让一天重新变得可理解、可选择、可带走。</span><span class="en">We capture more and revisit less. SubMemo is not about more data; it makes a day understandable, selectable, and worth carrying forward.</span></p>
     </div>
 
     <div class="day-strip">
       <p class="day-hint">
-        <span class="zh">这是我的一天 · 移动或点击,留下一个时刻</span>
-        <span class="en">This is my day · move or click to leave a moment</span>
+        <span class="zh">一天的信号 · 移动或点击,看看碎片怎样留下时刻</span>
+        <span class="en">Signals from a day · move or click to leave a moment</span>
       </p>
       <canvas id="dayCanvas" height="130" aria-label="一天的声波图" role="img"></canvas>
       <div class="day-axis">
@@ -431,7 +463,7 @@ footer a:hover{color:var(--seal)}
 </header>
 
 <main>
-<!-- ================= 09:00 ABOUT ================= -->
+<!-- ================= BUILDER ================= -->
 <section id="about">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -476,18 +508,18 @@ footer a:hover{color:var(--seal)}
   </div>
 </section>
 
-<!-- ================= 14:00 SUBMEMO ================= -->
+<!-- ================= PRODUCT WALKTHROUGH ================= -->
 <section id="submemo">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-time">14:00</span>
-      <h2 class="sec-title"><span class="zh">正在做的事 · SubMemo</span><span class="en">What I'm building · SubMemo</span></h2>
+      <span class="sec-time">01 · THE LOOP</span>
+      <h2 class="sec-title"><span class="zh">从一天结束,到一份可以核对的理解</span><span class="en">From the end of a day to understanding you can verify</span></h2>
       <span class="sec-rule"></span>
     </div>
 
     <p class="def reveal">
-      <span class="zh">SubMemo 是一个隐私优先的软件型生活感知系统:把你一天的真实素材,整理成一份带时间戳、可追溯核对的日报。</span>
-      <span class="en">SubMemo is a privacy-first software system for life awareness: it turns a day's raw material into a daily report with timestamps you can trace and verify.</span>
+      <span class="zh">SubMemo 是一个本地优先的生活感知系统:把一天的真实素材,整理成一份带时间戳、可追溯核对、由你决定留下什么的日报。</span>
+      <span class="en">SubMemo is a local-first system for life awareness: it turns a day's raw material into a timestamped, traceable report where you decide what is worth keeping.</span>
     </p>
     <p class="def-sub reveal">
       <span class="zh">录音、视频、照片、截图、聊天记录、笔记——放进文件夹,一条命令,得到生活复盘、身体信号、情绪、灵感与长期记忆候选。给自己看,不为发布。</span>
@@ -507,8 +539,8 @@ footer a:hover{color:var(--seal)}
       </div>
       <div class="pipe-step">
         <span class="pipe-n">III · <span class="zh">模块化日报</span><span class="en">REPORT</span></span>
-        <span class="pipe-t"><span class="zh">18 个可组合模块</span><span class="en">18 composable modules</span></span>
-        <span class="pipe-d"><span class="zh">观点、灵感、内观、身体信号、主线提炼……每个模块只是一个 md 文件,人人可扩展。</span><span class="en">Ideas, reflections, body signals, mainline distillation… each module is just a markdown file anyone can extend.</span></span>
+        <span class="pipe-t"><span class="zh">20+ 个可组合模块</span><span class="en">20+ composable modules</span></span>
+        <span class="pipe-d"><span class="zh">观点、灵感、内观、身体信号、主线提炼……按你真正关心的内容组合,无需接受一份固定模板。</span><span class="en">Ideas, reflections, body signals, mainline distillation… compose only what you care about instead of accepting one fixed template.</span></span>
       </div>
       <div class="pipe-step">
         <span class="pipe-n">IV · <span class="zh">记忆</span><span class="en">MEMORY</span></span>
@@ -517,7 +549,7 @@ footer a:hover{color:var(--seal)}
       </div>
     </div>
 
-    <div class="creed reveal">
+    <div class="creed reveal" id="privacy">
       <div class="creed-card">
         <span class="creed-n">信条 · 壹</span>
         <span class="creed-t"><span class="zh">原始素材默认留在本地</span><span class="en">Raw material stays local by default</span></span>
@@ -541,7 +573,7 @@ footer a:hover{color:var(--seal)}
     </div>
 
     <!-- module composer -->
-    <div class="composer reveal">
+    <div class="composer reveal" id="composer">
       <div class="composer-head">
         <span class="composer-title"><span class="zh">试试:拼一份你的日报</span><span class="en">Try it: compose your own daily report</span></span>
         <span class="composer-count" id="modCount">4 / 9</span>
@@ -568,7 +600,7 @@ footer a:hover{color:var(--seal)}
 
     <!-- roadmap -->
     <div class="reveal">
-      <ul class="road">
+      <ul class="road" id="roadmap">
         <li class="now">
           <span class="road-t"><span class="zh">模块化日报</span><span class="en">Modular daily reports</span><span class="tag">NOW</span></span>
           <p class="road-d"><span class="zh">第一版 processor 已能组合日报模块;声音事件、声纹认领与行为信号仍在持续验证。</span><span class="en">The first processor can already compose report modules; sound events, voice claiming, and behavior signals are still being validated.</span></p>
